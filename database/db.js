@@ -1,40 +1,18 @@
-const { Sequelize, DataTypes } = require('sequelize');
+require("reflect-metadata");
+const { DataSource } = require("typeorm");
 
-// Create connection
-const sequelize = new Sequelize('inconn_db', 'root', 'Shalini@126', {
-    host: 'localhost',
-    dialect: 'mysql'
+const AppDataSource = new DataSource({
+    type: "mysql",
+    host: "localhost",
+    port: 3306,
+    username: "root",
+    password: "Shalini@126",
+    database: "testdb",
+    synchronize: true,
+    logging: false,
+
+    // 🔥 FIX IS HERE
+    entities: [require("../controller/Flat")],
 });
 
-// Check connection
-sequelize.authenticate()
-    .then(() => console.log('Database connected'))
-    .catch(err => console.error('Connection error:', err));
-
-// Define table (Flat)
-const Flat = sequelize.define('Flat', {
-    id: {
-        type: DataTypes.INTEGER,
-        autoIncrement: true,
-        primaryKey: true
-    },
-    flat_name: DataTypes.STRING,
-    flat_number: DataTypes.STRING,
-    apartment_name: DataTypes.STRING,
-    address: DataTypes.STRING,
-    owner: DataTypes.STRING,
-    created_by: DataTypes.STRING,
-    updated_by: DataTypes.STRING,
-    deleted_at: DataTypes.DATE
-}, {
-    timestamps: true,
-    createdAt: 'created_at',
-    updatedAt: 'updated_at'
-});
-
-// Create table
-sequelize.sync()
-    .then(() => console.log('Table created'))
-    .catch(err => console.error(err));
-
-module.exports = { sequelize, Flat };
+module.exports = AppDataSource;

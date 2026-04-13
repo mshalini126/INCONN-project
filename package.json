@@ -7,13 +7,22 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server.js"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mshalini126/INCONN.git"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/mshalini126/INCONN/issues"
+  },
+  "homepage": "https://github.com/mshalini126/INCONN#readme",
   "dependencies": {
-    "express": "^5.2.1",
-    "mysql2": "^3.21.1",
-    "sequelize": "^6.37.8"
+    "fastify": "^5.8.4",
+    "mysql2": "^3.22.0",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^0.3.28"
   }
 }
